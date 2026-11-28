@@ -6,7 +6,7 @@
 
 ## Abstract
 
-We test whether a repeatable, cost-net long/short edge exists in liquid mid-cap Binance crypto markets using only free public data. The frozen universe consists of 60 USDT spot pairs selected as of December 2020, excluding BTC, ETH, other mega caps, stables, wrapped assets, and leveraged tokens; failed and delisted assets remain in scope. We evaluate eleven distinct information sets, including daily OHLCV, funding rates, spot/perp basis, aggTrades-derived order flow, prospective live L2 queue data, cross-venue Binance/Bybit relative value, historical Binance bookDepth, open-interest/long-short metrics, ICT-style chart concepts, adaptive regimes, and GitHub-inspired pairs residual mean reversion. Every family uses next-open execution, explicit trading costs, a 7-day stationary block bootstrap, Bonferroni correction, and an untouched 2025–2026 holdout where history permits. No strategy achieved statistically significant net alpha. The best validation-selected spot strategy produced holdout Sharpe 0.252 (bootstrap p = 0.357, Bonferroni p = 1.0) and a 92% full-period drawdown. We conclude that, for this universe and free public information sets, there is no evidence of a deployable repeatable edge. All code, pre-registrations, and results are public.
+We test whether a repeatable, cost-net long/short edge exists in liquid mid-cap Binance crypto markets using only free public data. The frozen universe consists of 60 USDT spot pairs selected as of December 2020, excluding BTC, ETH, other mega caps, stables, wrapped assets, and leveraged tokens; failed and delisted assets remain in scope. We evaluate twelve distinct information sets, including daily OHLCV, funding rates, spot/perp basis, aggTrades-derived order flow, prospective live L2 queue data, cross-venue Binance/Bybit relative value, historical Binance bookDepth, open-interest/long-short metrics, ICT-style chart concepts, adaptive regimes, GitHub-inspired pairs residual mean reversion, and Binance premium-index basis. Every family uses next-open execution, explicit trading costs, a 7-day stationary block bootstrap, Bonferroni correction, and an untouched 2025–2026 holdout where history permits. No strategy achieved statistically significant net alpha. The best validation-selected spot strategy produced holdout Sharpe 0.252 (bootstrap p = 0.357, Bonferroni p = 1.0) and a 92% full-period drawdown. We conclude that, for this universe and free public information sets, there is no evidence of a deployable repeatable edge. All code, pre-registrations, and results are public.
 
 ## 1. Introduction
 
@@ -57,7 +57,7 @@ Development and validation periods are used for candidate selection; the 2025–
 
 ## 4. Strategy families
 
-We tested eleven families plus a composite:
+We tested twelve families plus a composite:
 
 1. **Spot cross-sectional:** 3/7/14-day reversal, 30/90/180-day momentum, breakout, flow, low-volatility; 32 candidates.
 2. **Funding carry:** cross-sectional long low funding / short high funding; 16 candidates.
@@ -70,7 +70,8 @@ We tested eleven families plus a composite:
 9. **Adaptive regime:** momentum in uptrends, reversal in downtrends; 16 exploratory candidates.
 10. **Pairs residual RV:** correlation-screened OLS hedge ratios and spread z-scores, inspired by GitHub stat-arb repos; 12 pre-registered candidates.
 11. **Open interest / long-short metrics:** weekly OI, top-trader L/S, account L/S, taker L/S; 12 pre-registered candidates.
-12. **Composite:** fixed 50/50 spot momentum + funding carry.
+12. **PremiumIndex basis:** perpetual premium-index carry, reversal, and premium-vs-funding; 12 pre-registered candidates.
+13. **Composite:** fixed 50/50 spot momentum + funding carry.
 
 ## 5. Results
 
@@ -88,6 +89,7 @@ We tested eleven families plus a composite:
 | Composite | fixed weights | 0.143 | 1.267 | 0.016 | 0.500 |
 | GitHub-inspired pairs residual | pairs_w60_z1.5_h20 | 0.353 | 0.825 | -0.756 | 0.917 |
 | Open interest / long-short metrics | toptrader_contrarian_h28 | 1.572 | 0.888 | -0.017 | 0.511 |
+| PremiumIndex basis | premium_carry_30_h5 | 0.441 | 1.140 | -0.461 | 0.768 |
 
 Every family failed at least one acceptance criterion, usually holdout sign, bootstrap significance, or Bonferroni correction. The strongest spot candidate's 95% bootstrap Sharpe interval was [-0.969, 1.504]; its HAC t-stat was 0.40; its full-period CAGR was -10.4% with a 92.2% max drawdown.
 

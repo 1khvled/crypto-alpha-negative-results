@@ -1,0 +1,14 @@
+check,passed
+design_pre_registered,True
+source_hashes_unchanged,True
+12_candidates,True
+selection_reproduced,True
+one_selected,True
+nav_matches_returns,True
+no_negative_fees,True
+long_short_present,True
+targets_dollar_neutral,True
+targets_unit_gross,True
+premium_downloads_ok,True
+data_under_10gb,True
+project_under_10gb,True

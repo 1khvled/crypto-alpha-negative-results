@@ -9,7 +9,7 @@ url: "https://github.com/1khvled/crypto-alpha-negative-results"
 license: MIT
 abstract: >
   A pre-registered, costed, multiple-testing-corrected search for repeatable
-  long/short alpha across eleven information sets in mid-cap Binance crypto
+  long/short alpha across twelve information sets in mid-cap Binance crypto
   markets. No statistically significant net alpha was found.
 keywords:
   - crypto

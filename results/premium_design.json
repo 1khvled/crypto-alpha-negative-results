@@ -1,0 +1,116 @@
+{
+  "status": "PRE-REGISTERED - created before any premiumIndex download",
+  "created_utc": "2026-11-28T11:43:25.834309+00:00",
+  "source": "Binance official public archive, USDT-M monthly premiumIndexKlines interval 1d, free",
+  "signals": [
+    "premium_carry_7: negative trailing 7d premium index",
+    "premium_carry_30",
+    "premium_reversal: negative premium change vs 7d mean",
+    "premium_vs_funding: premium index minus realized funding"
+  ],
+  "universe": "same frozen Dec-2020 mid-cap universe matched to USDT-M perps",
+  "holding_days": [
+    5,
+    10,
+    20
+  ],
+  "quantile": 0.2,
+  "candidate_count": 12,
+  "candidates": [
+    {
+      "name": "premium_carry_7_h5",
+      "family": "premium_basis",
+      "signal": "premium_carry_7",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "premium_carry_7_h10",
+      "family": "premium_basis",
+      "signal": "premium_carry_7",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "premium_carry_7_h20",
+      "family": "premium_basis",
+      "signal": "premium_carry_7",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "premium_carry_30_h5",
+      "family": "premium_basis",
+      "signal": "premium_carry_30",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "premium_carry_30_h10",
+      "family": "premium_basis",
+      "signal": "premium_carry_30",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "premium_carry_30_h20",
+      "family": "premium_basis",
+      "signal": "premium_carry_30",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "premium_reversal_h5",
+      "family": "premium_basis",
+      "signal": "premium_reversal",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "premium_reversal_h10",
+      "family": "premium_basis",
+      "signal": "premium_reversal",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "premium_reversal_h20",
+      "family": "premium_basis",
+      "signal": "premium_reversal",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "premium_vs_funding_h5",
+      "family": "premium_basis",
+      "signal": "premium_vs_funding",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "premium_vs_funding_h10",
+      "family": "premium_basis",
+      "signal": "premium_vs_funding",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "premium_vs_funding_h20",
+      "family": "premium_basis",
+      "signal": "premium_vs_funding",
+      "hold_days": 20,
+      "quantile": 0.2
+    }
+  ],
+  "execution": "signal at close t, execute at next UTC open; funding included",
+  "fee_bps_one_way": 5.0,
+  "short_borrow_apr": 0.0,
+  "development": "2021-01-01..2022-12-31",
+  "validation": "2023-01-01..2024-12-31",
+  "holdout": "2025-01-01..2026-10-31 (not used for selection)",
+  "statistics": "7-day block bootstrap, Bonferroni across 12, fees 0/5/10/20 bps",
+  "source_sha256": {
+    "download_premium.py": "fd74266a637025d0a0c50029a0c28d6b772522e96df270c98f0a91dc300dbeb5",
+    "run_premium_research.py": "bf8127ab68842ab90e0708d5f1043281193ba4a2daa262a7a548c55c0ed211fb"
+  }
+}
