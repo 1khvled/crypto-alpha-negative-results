@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+\title{Searching for Repeatable Alpha in Mid-Cap Crypto: A Negative-Result Study with Free Public Data}
+\author{Abdelli Khaled}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test whether a repeatable, cost-net long/short edge exists in liquid mid-cap Binance crypto markets using only free public data. The frozen universe consists of 60 USDT pairs selected as of December 2020, excluding mega caps, stablecoins, wrapped assets and leveraged tokens; failed and delisted assets remain in scope. Thirteen information sets plus a disciplined composite were evaluated under next-open execution, explicit transaction costs, 7-day stationary block bootstrap inference, Bonferroni correction, and an untouched 2025-2026 holdout where data permit. No strategy achieved statistically significant net alpha. The best validation-selected spot strategy produced holdout Sharpe 0.252 with bootstrap p = 0.357 and Bonferroni p = 1.0, together with a 92% full-period drawdown. We conclude that no deployable edge was found in this universe and data class. All designs, code, results and verification artifacts are public.
+\end{abstract}
+\section{Introduction}
+Crypto markets are frequently described as inefficient, but most published edges fail under realistic trading assumptions. This study applies a quant-style protocol: freeze the universe before evaluation, pre-register candidate grids, execute at the next open, charge fees and borrow, correct for multiple testing, and reserve a final holdout. The goal was not to find a story that fits a backtest, but to test whether any robust edge survives a demanding protocol.
+\section{Data and Universe}
+The universe was selected from Binance public archive listings using December 2020 hourly volume. We required at least 480 hourly bars and median hourly quote volume of at least $50{,}000, then excluded BTC, ETH, other mega caps, stables, fiat pairs, wrapped assets and leveraged tokens, and took the top 60 names. This construction avoids selecting only today's survivors: assets that later failed or delisted, such as LUNA, remain in scope. Point-in-time eligibility used trailing 30-day quote volume and valid recent prices.
+Sources included Binance spot 1-hour klines, Binance USDT-M klines, funding, open-interest metrics, book depth, book tickers and premium-index klines, Bybit v5 public klines and funding, and prospective live Binance L2/aggTrades snapshots. Large raw files were streamed and discarded after aggregation. Total research data stayed below 300 MiB and the project including the isolated Python environment below 700 MiB.
+\section{Methodology}
+Signals computed at UTC close $t$ execute at UTC open $t{+}1$. Portfolio returns are open-to-open. Weights are dollar-neutral, either top/bottom quantiles with inverse-volatility scaling or explicit perp relative-value pairs. Costs include 15 bps one-way spot trades, 5-10 bps perp trades, 5% annual short borrow where relevant, and explicit funding cashflows. Significance uses a 7-day stationary circular block bootstrap, a one-sided p-value for positive Sharpe, Bonferroni correction across each frozen grid, HAC t-statistics, fee sensitivity, yearly attribution and leave-one-asset-out tests where applicable.
+\begin{equation}
+r_{t+1} = \sum_i w_{i,t} \frac{O_{i,t+1}}{O_{i,t}} - 1 - \mathrm{turnover}_t \cdot c - \mathrm{borrow}_t
+\end{equation}
+\section{Results}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{l l c c c c c}
+\toprule
+Family & Candidate & Dev & Val & Holdout & p & Verdict \\
+\midrule
+Spot cross-sectional & momentum\_30d\_h60 & 0.09 & 1.22 & 0.25 & 0.357 & Fail \
+Funding carry & funding\_carry\_7d\_h20 & 0.19 & 1.26 & -0.23 & 0.647 & Fail \
+Spot/perp basis & basis\_carry\_h40\_q0.20 & -1.45 & -1.87 & 0.47 & 0.338 & Fail \
+AggTrades order flow & ofi\_trend\_continuation\_h10\_q0.20 & 0.05 & 0.72 & -0.62 & 0.849 & Fail \
+Prospective L2 queue & flow\_reversal\_r8\_q0.20 & n/a & n/a & -12.03 & 0.881 & Fail \
+Cross-venue RV & funding\_diff\_30d\_h40 & -1.27 & -0.24 & 0.32 & 0.242 & Fail \
+Book-depth queue & depth\_imb\_1\_h28 & 1.42 & 1.23 & -0.08 & 0.560 & Fail \
+ICT chart concepts & liquidity\_sweep\_h10 & 0.19 & 0.51 & -0.43 & 0.752 & Fail \
+Pairs residual RV & pairs\_w60\_z1.5\_h20 & 0.35 & 0.83 & -0.76 & 0.917 & Fail \
+OI / long-short metrics & toptrader\_contrarian\_h28 & 1.57 & 0.89 & -0.02 & 0.511 & Fail \
+Premium-index basis & premium\_carry\_30\_h5 & 0.44 & 1.14 & -0.46 & 0.768 & Fail \
+Adaptive regime & adaptive\_mom90\_rev7\_h40 & 0.10 & 0.74 & -0.62 & 0.839 & Fail \
+Top-of-book queue & spread\_contrarian\_s1 & 1.31 & 1.24 & n/a & n/a & Data-limited \
+Spot+funding composite & fixed 50/50 & 0.14 & 1.27 & 0.02 & 0.500 & Fail \
+\bottomrule
+\end{tabular}
+\caption{Validation-selected candidates and untouched holdout results. A p-value of n/a means the family was data-limited.}
+\end{table}
+The spot cross-sectional family was the strongest conventional candidate, yet its holdout Sharpe was 0.252 with a 95% bootstrap interval spanning negative and positive territory. Funding carry, basis carry, order flow, live queue imbalance, cross-venue relative value, book-depth imbalance, ICT concepts, pairs residual mean reversion, open-interest metrics and premium-index basis all failed on the holdout. The historical top-of-book archive ended in March 2024 for the selected symbols, so that family is reported as data-limited rather than evaluated.
+\section{Prospective Live Study}
+A read-only authenticated check confirmed the Binance API key could access account information, but no order endpoint was ever called. A prospective collector sampled L2 depth and aggTrades for 43 currently trading symbols. After a corrupted early batch was discarded and a session-prefix bug fixed, 1,020 rounds were collected across 43 symbols in one UTC day. The daily walk-forward test produced OOS Sharpe -12.03 with bootstrap p = 0.881 and Bonferroni p = 1.0. A shorter 480-round window had OOS Sharpe 10.28 with p = 0.213, illustrating how unstable short-horizon microstructure estimates can be.
+\section{GitHub Edge Survey}
+A public GitHub survey found mostly execution frameworks rather than validated alpha. The most substantive claim was a multi-venue statistical-arbitrage repository advertising altcoin Sharpe 1.61 and BTC futures Sharpe 5.81 under walk-forward testing. We reimplemented its core pairs-residual idea under our protocol: validation Sharpe 0.83 but holdout Sharpe -0.76, bootstrap p = 0.917 and Bonferroni p = 1.0. The claimed edge did not replicate.
+\section{Robustness and Verification}
+Independent verifiers checked selection reproducibility, source hashes against pre-registration, NAV reconciliation, nonnegative fees, dollar-neutral weights, absence of BTC/ETH positions, no order endpoints in live code, and storage caps. All structural checks passed in every evaluated family. Unit tests covered look-ahead safety, fee and borrow accounting, funding sign, and collector timestamp integrity. Fee sensitivities and leave-one-asset-out checks did not rescue any candidate.
+\section{Limitations}
+Historical full L3 order-flow, queue position and venue-specific borrow availability are not observable in public data. Book-depth data begin in 2023 and book-ticker history ends in March 2024 for the selected symbols. Cross-venue and microstructure universes were smaller because of data availability. A negative result does not prove no edge exists globally; it shows none was found under this universe, information sets and protocol.
+\section{Conclusion}
+Across thirteen information sets plus a composite, no strategy produced statistically significant net alpha on the untouched holdout after explicit costs and multiple-testing correction. The appropriate conclusion is to reject the hypothesis of an easily exploitable edge in this data class, not to lower the statistical threshold. We do not recommend deploying any strategy from this study.
+\section{Reproducibility}
+All code, pre-registration designs, candidate tables, summaries, fee sensitivities and verification CSVs are in the public repository at https://github.com/1khvled/crypto-alpha-negative-results. Raw market data is excluded but regenerable with the supplied download scripts.
+\end{document}

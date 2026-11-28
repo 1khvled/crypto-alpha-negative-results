@@ -53,7 +53,7 @@ The finding is negative: **no tested strategy produced statistically significant
 
 Best validation-selected spot strategy: holdout Sharpe **0.252**, bootstrap p **0.357**, Bonferroni p **1.0**, 95% Sharpe CI **[-0.969, 1.504]**, full-period max drawdown **92%**. That is not an edge.
 
-Full write-up: [`PAPER.md`](PAPER.md). Running verdict: [`FINAL_VERDICT.md`](FINAL_VERDICT.md).
+Full write-up: [`PAPER.md`](PAPER.md). LaTeX source: [`paper/main.tex`](paper/main.tex). Typeset PDF: [`paper/CRYPTO_ALPHA_RESEARCH.pdf`](paper/CRYPTO_ALPHA_RESEARCH.pdf). Running verdict: [`FINAL_VERDICT.md`](FINAL_VERDICT.md).
 
 ## Protocol
 
