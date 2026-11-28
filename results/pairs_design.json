@@ -1,0 +1,117 @@
+{
+  "status": "PRE-REGISTERED - created before any pairs evaluation",
+  "created_utc": "2026-11-28T11:21:41.544229+00:00",
+  "inspiration": "GitHub public cointegration/pairs stat-arb repos claiming Sharpe ~1.6; independently reimplemented under this study protocol",
+  "method": "rolling correlation >=0.8 pairs, OLS hedge ratio, residual z-score, long depressed/short stretched spread, top 10 pairs, dollar-neutral gross-1",
+  "windows": [
+    60,
+    90
+  ],
+  "entry_z": [
+    1.5,
+    2.0
+  ],
+  "holding_days": [
+    5,
+    10,
+    20
+  ],
+  "candidate_count": 12,
+  "candidates": [
+    {
+      "name": "pairs_w60_z1.5_h5",
+      "family": "pairs_residual",
+      "signal": "w60_z1.5",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "pairs_w60_z1.5_h10",
+      "family": "pairs_residual",
+      "signal": "w60_z1.5",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "pairs_w60_z1.5_h20",
+      "family": "pairs_residual",
+      "signal": "w60_z1.5",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "pairs_w60_z2.0_h5",
+      "family": "pairs_residual",
+      "signal": "w60_z2.0",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "pairs_w60_z2.0_h10",
+      "family": "pairs_residual",
+      "signal": "w60_z2.0",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "pairs_w60_z2.0_h20",
+      "family": "pairs_residual",
+      "signal": "w60_z2.0",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "pairs_w90_z1.5_h5",
+      "family": "pairs_residual",
+      "signal": "w90_z1.5",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "pairs_w90_z1.5_h10",
+      "family": "pairs_residual",
+      "signal": "w90_z1.5",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "pairs_w90_z1.5_h20",
+      "family": "pairs_residual",
+      "signal": "w90_z1.5",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "pairs_w90_z2.0_h5",
+      "family": "pairs_residual",
+      "signal": "w90_z2.0",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "pairs_w90_z2.0_h10",
+      "family": "pairs_residual",
+      "signal": "w90_z2.0",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "pairs_w90_z2.0_h20",
+      "family": "pairs_residual",
+      "signal": "w90_z2.0",
+      "hold_days": 20,
+      "quantile": 0.2
+    }
+  ],
+  "universe": "same frozen 60 mid-cap universe",
+  "execution": "signal at close t, execute at open t+1",
+  "fee_bps_one_way": 15.0,
+  "short_borrow_apr": 0.05,
+  "development": "2021-04-01..2022-12-31",
+  "validation": "2023-01-01..2024-12-31",
+  "holdout": "2025-01-01..2026-10-31 (not used for selection)",
+  "statistics": "7-day block bootstrap, Bonferroni across 12, fee sensitivity 0/5/15/30/50 bps",
+  "source_sha256": {
+    "run_pairs_research.py": "3fed279431c3ac527636d63da5416c9587bc8f88f7845ccf38baf934e49d3d9c"
+  }
+}

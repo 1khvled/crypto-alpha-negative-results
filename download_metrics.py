@@ -45,12 +45,17 @@ def aggregate_one(symbol: str, date: pd.Timestamp) -> dict:
         columns = {
             "sum_open_interest_value": "oi_value",
             "sum_toptrader_long_short_ratio": "toptrader_ls",
-            "sum_long_short_ratio": "account_ls",
+            "count_long_short_ratio": "account_ls",
             "sum_taker_long_short_vol_ratio": "taker_ls",
         }
         for source, target in columns.items():
+            if source not in frame.columns:
+                record[target] = np.nan
+                continue
             values = pd.to_numeric(frame[source], errors="coerce")
             record[target] = float(values.replace([np.inf, -np.inf], np.nan).mean())
+        if not np.isfinite(record.get("oi_value", np.nan)):
+            raise RuntimeError("missing open interest value")
         record["snapshots"] = int(len(frame))
         record["status"] = "ok"
         record["sha256"] = actual

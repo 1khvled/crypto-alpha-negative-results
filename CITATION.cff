@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this research, please cite it."
+title: "Searching for Repeatable Alpha in Mid-Cap Crypto: A Negative-Result Study with Free Public Data"
+authors:
+  - family-names: Abdelli
+    given-names: Khaled
+date-released: 2026-11-28
+url: "https://github.com/1khvled/crypto-alpha-negative-results"
+license: MIT
+abstract: >
+  A pre-registered, costed, multiple-testing-corrected search for repeatable
+  long/short alpha across eleven information sets in mid-cap Binance crypto
+  markets. No statistically significant net alpha was found.
+keywords:
+  - crypto
+  - quantitative-research
+  - backtesting
+  - negative-results
+  - market-microstructure

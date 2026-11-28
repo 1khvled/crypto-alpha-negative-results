@@ -111,7 +111,8 @@
   "holdout": "2025-01-01..2026-10-31 (not used for selection)",
   "statistics": "7-day block bootstrap, Bonferroni across 12, fees 0/5/10/20 bps",
   "source_sha256": {
-    "download_metrics.py": "289ace6c3203a5ad54d300cbd8f09be4c5c401748f4996c5e3fc1dda8675f21b",
+    "download_metrics.py": "1480ae47862feb42cc20fefee5cd2e5043b6c3b08def259e33e7d205068cdc6b",
     "run_metrics_research.py": "e89db913e3efd3f047b6f46ba949d1fc667bdcd4373da2e0fdc2fbd50f81fef1"
-  }
+  },
+  "amendment": "Column mapping fixed to count_long_short_ratio before any valid evaluation; hash refreshed."
 }
