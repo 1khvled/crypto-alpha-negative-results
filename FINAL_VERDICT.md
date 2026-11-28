@@ -5,7 +5,7 @@
 
 ## Result
 
-After nine strategy families and a disciplined composite, **no strategy cleared the repeatability bar** on the untouched holdout. The strongest validation-selected candidate had holdout Sharpe 0.25, block-bootstrap p=0.357, and Bonferroni p=1.0. It was not statistically distinguishable from zero and had a 92% full-period drawdown. The final pre-registered aggTrades-derived order-flow search also failed (holdout Sharpe -0.623, p=0.849).
+After eleven strategy families and a disciplined composite, **no strategy cleared the repeatability bar** on the untouched holdout. The strongest validation-selected candidate had holdout Sharpe 0.25, block-bootstrap p=0.357, and Bonferroni p=1.0. It was not statistically distinguishable from zero and had a 92% full-period drawdown. The final pre-registered aggTrades-derived order-flow search also failed (holdout Sharpe -0.623, p=0.849).
 
 ## All families
 
@@ -20,6 +20,8 @@ After nine strategy families and a disciplined composite, **no strategy cleared 
 | Cross-venue Binance/Bybit RV (pre-registered) | funding_diff_30d_h40 | -1.265 | -0.242 | 0.322 | 0.242 | Fail |
 | Binance bookDepth queue imbalance (pre-registered) | depth_imb_1_h28 | 1.424 | 1.230 | -0.082 | 0.561 | Fail |
 | ICT concepts (pre-registered) | liquidity_sweep_h10 | 0.191 | 0.506 | -0.432 | 0.752 | Fail |
+| Pairs residual RV (GitHub-inspired) | pairs_w60_z1.5_h20 | 0.353 | 0.825 | -0.756 | 0.917 | Fail |
+| Open interest / long-short metrics | toptrader_contrarian_h28 | 1.572 | 0.888 | -0.017 | 0.511 | Fail |
 
 ## Why this is a negative result, not an inconclusive one
 

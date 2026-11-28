@@ -26,6 +26,6 @@ The GitHub ecosystem is dominated by **execution frameworks**, not published, in
 
 ## Conclusion from the survey
 
-No public repository provided a directly transferable, pre-registered, costed edge on the same frozen mid-cap universe. The one substantive claim — cointegration/PCA residual mean reversion — inspired a new family in this study (`run_pairs_research.py`), re-implemented with next-open execution, explicit costs, block bootstrap, Bonferroni correction, and the untouched 2025–2026 holdout. See `results/pairs_summary.json` for the result.
+No public repository provided a directly transferable, pre-registered, costed edge on the same frozen mid-cap universe. The one substantive claim — cointegration/PCA residual mean reversion — inspired a new family in this study (`run_pairs_research.py`), re-implemented with next-open execution, explicit costs, block bootstrap, Bonferroni correction, and the untouched 2025–2026 holdout. See `results/pairs_summary.json`: validation Sharpe 0.83 but holdout Sharpe -0.76, bootstrap p 0.917, Bonferroni p 1.0 — the claimed edge did not replicate.
 
 High advertised Sharpe ratios from short walk-forward windows with many symbols/venues and ML filters are vulnerable to selection bias and are not evidence of a repeatable edge without an untouched holdout and multiple-testing correction.
