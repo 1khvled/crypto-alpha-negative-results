@@ -90,6 +90,7 @@ We tested twelve families plus a composite:
 | GitHub-inspired pairs residual | pairs_w60_z1.5_h20 | 0.353 | 0.825 | -0.756 | 0.917 |
 | Open interest / long-short metrics | toptrader_contrarian_h28 | 1.572 | 0.888 | -0.017 | 0.511 |
 | PremiumIndex basis | premium_carry_30_h5 | 0.441 | 1.140 | -0.461 | 0.768 |
+| Top-of-book queue | spread_contrarian_s1 | 1.307 | 1.241 | n/a (archive ends 2024-03) | n/a |
 
 Every family failed at least one acceptance criterion, usually holdout sign, bootstrap significance, or Bonferroni correction. The strongest spot candidate's 95% bootstrap Sharpe interval was [-0.969, 1.504]; its HAC t-stat was 0.40; its full-period CAGR was -10.4% with a 92.2% max drawdown.
 

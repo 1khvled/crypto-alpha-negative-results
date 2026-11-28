@@ -49,6 +49,7 @@ The finding is negative: **no tested strategy produced statistically significant
 | GitHub-inspired pairs residual | pairs_w60_z1.5_h20 | -0.756 | 0.917 | Fail |
 | Open interest / long-short metrics | toptrader_contrarian_h28 | -0.017 | 0.511 | Fail |
 | PremiumIndex basis / term structure | premium_carry_30_h5 | -0.461 | 0.768 | Fail |
+| Top-of-book queue (bookTicker) | spread_contrarian_s1 | n/a | n/a | Data-limited: no 2025–26 data |
 
 Best validation-selected spot strategy: holdout Sharpe **0.252**, bootstrap p **0.357**, Bonferroni p **1.0**, 95% Sharpe CI **[-0.969, 1.504]**, full-period max drawdown **92%**. That is not an edge.
 

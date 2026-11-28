@@ -1,0 +1,117 @@
+{
+  "status": "PRE-REGISTERED - created before any bookTicker download",
+  "created_utc": "2026-11-28T11:59:50.688651+00:00",
+  "source": "Binance official public archive, USDT-M daily bookTicker (best bid/ask price and size), free",
+  "sampling": "10 frozen perps, every 14 days, 2023-05-01..2026-10-31, every 1000th event per day, raw files discarded",
+  "signals": [
+    "queue_contrarian: negative top-of-book qty imbalance",
+    "spread_contrarian: negative spread bps",
+    "microprice_reversal: negative microprice displacement",
+    "qty_ratio_contrarian: negative log(bid_qty/ask_qty)"
+  ],
+  "holding_days": [
+    14,
+    28,
+    56
+  ],
+  "quantile": 0.2,
+  "candidate_count": 12,
+  "candidates": [
+    {
+      "name": "queue_contrarian_s1",
+      "family": "book_ticker",
+      "signal": "queue_contrarian",
+      "hold_days": 14,
+      "quantile": 0.2
+    },
+    {
+      "name": "queue_contrarian_s2",
+      "family": "book_ticker",
+      "signal": "queue_contrarian",
+      "hold_days": 28,
+      "quantile": 0.2
+    },
+    {
+      "name": "queue_contrarian_s4",
+      "family": "book_ticker",
+      "signal": "queue_contrarian",
+      "hold_days": 56,
+      "quantile": 0.2
+    },
+    {
+      "name": "spread_contrarian_s1",
+      "family": "book_ticker",
+      "signal": "spread_contrarian",
+      "hold_days": 14,
+      "quantile": 0.2
+    },
+    {
+      "name": "spread_contrarian_s2",
+      "family": "book_ticker",
+      "signal": "spread_contrarian",
+      "hold_days": 28,
+      "quantile": 0.2
+    },
+    {
+      "name": "spread_contrarian_s4",
+      "family": "book_ticker",
+      "signal": "spread_contrarian",
+      "hold_days": 56,
+      "quantile": 0.2
+    },
+    {
+      "name": "microprice_reversal_s1",
+      "family": "book_ticker",
+      "signal": "microprice_reversal",
+      "hold_days": 14,
+      "quantile": 0.2
+    },
+    {
+      "name": "microprice_reversal_s2",
+      "family": "book_ticker",
+      "signal": "microprice_reversal",
+      "hold_days": 28,
+      "quantile": 0.2
+    },
+    {
+      "name": "microprice_reversal_s4",
+      "family": "book_ticker",
+      "signal": "microprice_reversal",
+      "hold_days": 56,
+      "quantile": 0.2
+    },
+    {
+      "name": "qty_ratio_contrarian_s1",
+      "family": "book_ticker",
+      "signal": "qty_ratio_contrarian",
+      "hold_days": 14,
+      "quantile": 0.2
+    },
+    {
+      "name": "qty_ratio_contrarian_s2",
+      "family": "book_ticker",
+      "signal": "qty_ratio_contrarian",
+      "hold_days": 28,
+      "quantile": 0.2
+    },
+    {
+      "name": "qty_ratio_contrarian_s4",
+      "family": "book_ticker",
+      "signal": "qty_ratio_contrarian",
+      "hold_days": 56,
+      "quantile": 0.2
+    }
+  ],
+  "execution": "signal at sampled close, execute next UTC open; funding included",
+  "fee_bps_one_way": 5.0,
+  "short_borrow_apr": 0.0,
+  "development": "2023-05-01..2023-12-31",
+  "validation": "2024-01-01..2024-12-31",
+  "holdout": "2025-01-01..2026-10-31 (not used for selection)",
+  "statistics": "7-day block bootstrap, Bonferroni across 12, fees 0/5/10/20 bps",
+  "source_sha256": {
+    "download_bookticker.py": "a798316663af66fa31b604807745a07394c13fcbc705e10c0f87261752f96d4a",
+    "run_bookticker_research.py": "1d2ce50dd96f82e70ddd00f5afa2e2973b997965d2494a1e9cf642d5b85a5c7f"
+  },
+  "amendment": "Handle data-limited holdout before any claim; archive ends 2024-03-18 for these symbols."
+}

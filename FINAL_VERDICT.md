@@ -23,6 +23,7 @@ After twelve strategy families and a disciplined composite, **no strategy cleare
 | Pairs residual RV (GitHub-inspired) | pairs_w60_z1.5_h20 | 0.353 | 0.825 | -0.756 | 0.917 | Fail |
 | Open interest / long-short metrics | toptrader_contrarian_h28 | 1.572 | 0.888 | -0.017 | 0.511 | Fail |
 | PremiumIndex basis / term structure | premium_carry_30_h5 | 0.441 | 1.140 | -0.461 | 0.768 | Fail |
+| Top-of-book queue (bookTicker) | spread_contrarian_s1 | 1.307 | 1.241 | n/a | n/a | Data-limited |
 
 ## Why this is a negative result, not an inconclusive one
 

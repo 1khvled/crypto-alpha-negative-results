@@ -1,0 +1,13 @@
+candidate,signal,hold_days,dev_sharpe,val_sharpe,test_sharpe,test_cagr,test_max_dd,test_fees,test_funding,selected
+queue_contrarian_s1,queue_contrarian,14,1.523597682280244,0.840234892898076,,,,,,False
+queue_contrarian_s2,queue_contrarian,28,0.6095512549471066,0.7410574210291277,,,,,,False
+queue_contrarian_s4,queue_contrarian,56,0.3785165161723125,-0.006227612085313338,,,,,,False
+spread_contrarian_s1,spread_contrarian,14,1.3068377362901904,1.2406971290346236,,,,,,True
+spread_contrarian_s2,spread_contrarian,28,0.9347121457182548,1.1913107936107086,,,,,,False
+spread_contrarian_s4,spread_contrarian,56,0.20432100669924055,0.17956663177208634,,,,,,False
+microprice_reversal_s1,microprice_reversal,14,1.4775033656480685,0.8993693420346157,,,,,,False
+microprice_reversal_s2,microprice_reversal,28,0.4813203498409592,0.9555419434769467,,,,,,False
+microprice_reversal_s4,microprice_reversal,56,0.1707655428291864,-0.1478802553983599,,,,,,False
+qty_ratio_contrarian_s1,qty_ratio_contrarian,14,1.6137693613652873,1.1177510870659446,,,,,,False
+qty_ratio_contrarian_s2,qty_ratio_contrarian,28,1.0988610067556248,0.7933413509808143,,,,,,False
+qty_ratio_contrarian_s4,qty_ratio_contrarian,56,1.0151870213305036,-0.010389944197915082,,,,,,False

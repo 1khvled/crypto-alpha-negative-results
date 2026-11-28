@@ -341,7 +341,16 @@ def metrics(daily: pd.DataFrame) -> dict:
     nav = daily["nav"].astype(float)
     n = len(returns)
     if n < 20:
-        return {"n_days": n, "sharpe": np.nan}
+        base = {"n_days": n, "sharpe": np.nan}
+        for key in [
+            "total_return", "cagr", "ann_vol", "sortino", "max_drawdown", "calmar",
+            "win_rate", "best_day", "worst_day", "avg_gross", "rebalances",
+            "avg_turnover", "cumulative_fees", "cumulative_borrow",
+            "cumulative_forced_exit_cost", "long_pnl_sum", "short_pnl_sum",
+            "cumulative_funding", "ending_nav",
+        ]:
+            base[key] = np.nan
+        return base
 
     def column(name: str) -> pd.Series:
         if name in daily.columns:

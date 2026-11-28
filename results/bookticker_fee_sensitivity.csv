@@ -1,0 +1,5 @@
+fee_bps,n_days,sharpe,total_return,cagr,ann_vol,sortino,max_drawdown,calmar,win_rate,best_day,worst_day,avg_gross,rebalances,avg_turnover,cumulative_fees,cumulative_borrow,cumulative_forced_exit_cost,long_pnl_sum,short_pnl_sum,cumulative_funding,ending_nav
+0,0,,,,,,,,,,,,,,,,,,,,
+5,0,,,,,,,,,,,,,,,,,,,,
+10,0,,,,,,,,,,,,,,,,,,,,
+20,0,,,,,,,,,,,,,,,,,,,,
