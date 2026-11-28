@@ -1,0 +1,117 @@
+{
+  "status": "PRE-REGISTERED - created before any metrics download",
+  "created_utc": "2026-11-28T11:15:56.038900+00:00",
+  "source": "Binance official public archive, USDT-M daily metrics (open interest value, top-trader long/short, account long/short, taker buy/sell volume ratio), free; raw streamed and discarded",
+  "universe": "first 20 symbols of frozen mid-cap universe with USDT-M perps",
+  "sampling": "one day every 7 days, 2022-01-01..2026-10-31 (archive starts 2021-12-01)",
+  "signals": [
+    "oi_change: log OI-value change over two sampled weeks",
+    "toptrader_contrarian: negative top-trader L/S ratio",
+    "account_contrarian: negative account L/S ratio",
+    "taker_contrarian: negative taker buy/sell ratio"
+  ],
+  "holding_days": [
+    7,
+    14,
+    28
+  ],
+  "quantile": 0.2,
+  "candidate_count": 12,
+  "candidates": [
+    {
+      "name": "oi_change_h7",
+      "family": "metrics",
+      "signal": "oi_change",
+      "hold_days": 7,
+      "quantile": 0.2
+    },
+    {
+      "name": "oi_change_h14",
+      "family": "metrics",
+      "signal": "oi_change",
+      "hold_days": 14,
+      "quantile": 0.2
+    },
+    {
+      "name": "oi_change_h28",
+      "family": "metrics",
+      "signal": "oi_change",
+      "hold_days": 28,
+      "quantile": 0.2
+    },
+    {
+      "name": "toptrader_contrarian_h7",
+      "family": "metrics",
+      "signal": "toptrader_contrarian",
+      "hold_days": 7,
+      "quantile": 0.2
+    },
+    {
+      "name": "toptrader_contrarian_h14",
+      "family": "metrics",
+      "signal": "toptrader_contrarian",
+      "hold_days": 14,
+      "quantile": 0.2
+    },
+    {
+      "name": "toptrader_contrarian_h28",
+      "family": "metrics",
+      "signal": "toptrader_contrarian",
+      "hold_days": 28,
+      "quantile": 0.2
+    },
+    {
+      "name": "account_contrarian_h7",
+      "family": "metrics",
+      "signal": "account_contrarian",
+      "hold_days": 7,
+      "quantile": 0.2
+    },
+    {
+      "name": "account_contrarian_h14",
+      "family": "metrics",
+      "signal": "account_contrarian",
+      "hold_days": 14,
+      "quantile": 0.2
+    },
+    {
+      "name": "account_contrarian_h28",
+      "family": "metrics",
+      "signal": "account_contrarian",
+      "hold_days": 28,
+      "quantile": 0.2
+    },
+    {
+      "name": "taker_contrarian_h7",
+      "family": "metrics",
+      "signal": "taker_contrarian",
+      "hold_days": 7,
+      "quantile": 0.2
+    },
+    {
+      "name": "taker_contrarian_h14",
+      "family": "metrics",
+      "signal": "taker_contrarian",
+      "hold_days": 14,
+      "quantile": 0.2
+    },
+    {
+      "name": "taker_contrarian_h28",
+      "family": "metrics",
+      "signal": "taker_contrarian",
+      "hold_days": 28,
+      "quantile": 0.2
+    }
+  ],
+  "execution": "signal at sampled close, execute next UTC open; funding included",
+  "fee_bps_one_way": 5.0,
+  "short_borrow_apr": 0.0,
+  "development": "2022-01-01..2022-12-31",
+  "validation": "2023-01-01..2024-12-31",
+  "holdout": "2025-01-01..2026-10-31 (not used for selection)",
+  "statistics": "7-day block bootstrap, Bonferroni across 12, fees 0/5/10/20 bps",
+  "source_sha256": {
+    "download_metrics.py": "289ace6c3203a5ad54d300cbd8f09be4c5c401748f4996c5e3fc1dda8675f21b",
+    "run_metrics_research.py": "e89db913e3efd3f047b6f46ba949d1fc667bdcd4373da2e0fdc2fbd50f81fef1"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "status": "EXPLORATORY - added after initial frozen grid",
+  "candidates": [
+    {
+      "name": "adaptive_mom30_rev7_h5",
+      "family": "adaptive_regime",
+      "signal": "adaptive_mom30_rev7",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "adaptive_mom30_rev7_h10",
+      "family": "adaptive_regime",
+      "signal": "adaptive_mom30_rev7",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "adaptive_mom30_rev7_h20",
+      "family": "adaptive_regime",
+      "signal": "adaptive_mom30_rev7",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "adaptive_mom30_rev7_h40",
+      "family": "adaptive_regime",
+      "signal": "adaptive_mom30_rev7",
+      "hold_days": 40,
+      "quantile": 0.2
+    },
+    {
+      "name": "adaptive_mom90_rev7_h5",
+      "family": "adaptive_regime",
+      "signal": "adaptive_mom90_rev7",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "adaptive_mom90_rev7_h10",
+      "family": "adaptive_regime",
+      "signal": "adaptive_mom90_rev7",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "adaptive_mom90_rev7_h20",
+      "family": "adaptive_regime",
+      "signal": "adaptive_mom90_rev7",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "adaptive_mom90_rev7_h40",
+      "family": "adaptive_regime",
+      "signal": "adaptive_mom90_rev7",
+      "hold_days": 40,
+      "quantile": 0.2
+    },
+    {
+      "name": "adaptive_momcombo_rev7_h5",
+      "family": "adaptive_regime",
+      "signal": "adaptive_momcombo_rev7",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "adaptive_momcombo_rev7_h10",
+      "family": "adaptive_regime",
+      "signal": "adaptive_momcombo_rev7",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "adaptive_momcombo_rev7_h20",
+      "family": "adaptive_regime",
+      "signal": "adaptive_momcombo_rev7",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "adaptive_momcombo_rev7_h40",
+      "family": "adaptive_regime",
+      "signal": "adaptive_momcombo_rev7",
+      "hold_days": 40,
+      "quantile": 0.2
+    },
+    {
+      "name": "trend_flipped_mom30_h5",
+      "family": "adaptive_regime",
+      "signal": "trend_flipped_mom30",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "trend_flipped_mom30_h10",
+      "family": "adaptive_regime",
+      "signal": "trend_flipped_mom30",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "trend_flipped_mom30_h20",
+      "family": "adaptive_regime",
+      "signal": "trend_flipped_mom30",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "trend_flipped_mom30_h40",
+      "family": "adaptive_regime",
+      "signal": "trend_flipped_mom30",
+      "hold_days": 40,
+      "quantile": 0.2
+    }
+  ],
+  "rule": "Cross-sectional momentum when 90d equal-weight alt-market trend is positive; 7d reversal otherwise."
+}

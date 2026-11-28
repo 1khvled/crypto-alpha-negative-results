@@ -1,0 +1,2 @@
+date,rounds,train_rounds,validation_rounds,test_rounds,selected,best_val_sharpe,test_sharpe,test_return
+2026-11-28,1020,510,255,255,flow_reversal_r8_q0.20,6.3309251559068835,-12.025716766750971,-0.0020972073433608296

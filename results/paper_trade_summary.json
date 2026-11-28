@@ -1,0 +1,53 @@
+{
+  "status": "prospective_walk_forward_evaluated",
+  "conclusion": "NO PROSPECTIVE EDGE",
+  "days": 1,
+  "oos_observations": 255,
+  "oos_sharpe": -12.025716766750971,
+  "oos_total_return": -0.0020972073433608296,
+  "positive_days": 0,
+  "trials": 12,
+  "bootstrap": {
+    "n": 255,
+    "reps": 2000,
+    "block_days": 20,
+    "observed_sharpe": -12.025716766750971,
+    "sharpe_ci_2_5": -30.9148966944748,
+    "sharpe_ci_50": -12.564488700388925,
+    "sharpe_ci_97_5": 8.845265740270746,
+    "p_sharpe_positive": 0.8810594702648675,
+    "bonferroni_trials": 32,
+    "bonferroni_p": 1.0,
+    "hac_tstat_7d": -1.0396580400974287,
+    "trials": 12
+  },
+  "fee_sensitivity": [
+    {
+      "fee_bps": 0,
+      "oos_sharpe": -12.010359435712026,
+      "oos_observations": 255
+    },
+    {
+      "fee_bps": 5,
+      "oos_sharpe": -12.025716766750971,
+      "oos_observations": 255
+    },
+    {
+      "fee_bps": 10,
+      "oos_sharpe": -12.040933763242485,
+      "oos_observations": 255
+    },
+    {
+      "fee_bps": 20,
+      "oos_sharpe": -12.070946324978404,
+      "oos_observations": 255
+    }
+  ],
+  "checks": {
+    "oos_sharpe_at_least_0_5": false,
+    "bootstrap_p_below_0_05": false,
+    "bonferroni_p_below_0_10": false,
+    "positive_at_20bps": false,
+    "positive_majority_of_days": false
+  }
+}

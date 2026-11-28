@@ -1,0 +1,14 @@
+check,passed
+selection_reproduced,True
+one_selected_candidate,True
+nav_matches_daily_returns,True
+no_negative_fees,True
+long_short_book_present,True
+no_btc_eth_traded,True
+weights_dollar_neutral,True
+weights_unit_gross,True
+all_downloads_ok_or_genuinely_missing,True
+no_download_errors,True
+no_invalid_ohlcv_rows,True
+data_under_storage_cap,True
+project_under_storage_cap,True

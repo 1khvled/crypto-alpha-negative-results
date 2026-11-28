@@ -1,0 +1,443 @@
+{
+  "status": "PRE-REGISTERED - created before any order-flow results",
+  "created_utc": "2026-11-27T22:46:34.468794+00:00",
+  "information_set": "Binance aggTrades-derived taker buy/sell imbalance embedded in verified hourly klines; OFI=2*taker_buy_quote/quote_volume-1",
+  "universe": "same frozen Dec-2020 top-60 mid-cap-like USDT pairs",
+  "development": "2021-04-01..2022-12-31",
+  "validation": "2023-01-01..2024-12-31",
+  "holdout": "2025-01-01..2026-10-31 (not used for selection)",
+  "execution": "signal at close t; execute at open t+1; open-to-open holding",
+  "base_fee_bps_one_way": 15.0,
+  "short_borrow_apr": 0.05,
+  "selection_rule": "Require positive development and validation net Sharpe; choose highest validation net Sharpe",
+  "correction": "7-day stationary block bootstrap plus Bonferroni across 60 candidates",
+  "candidate_count": 60,
+  "candidates": [
+    {
+      "name": "ofi_last4_reversal_h1_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_last4_reversal",
+      "hold_days": 1,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_last4_reversal_h1_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_last4_reversal",
+      "hold_days": 1,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_last4_reversal_h2_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_last4_reversal",
+      "hold_days": 2,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_last4_reversal_h2_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_last4_reversal",
+      "hold_days": 2,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_last4_reversal_h3_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_last4_reversal",
+      "hold_days": 3,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_last4_reversal_h3_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_last4_reversal",
+      "hold_days": 3,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_last4_reversal_h5_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_last4_reversal",
+      "hold_days": 5,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_last4_reversal_h5_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_last4_reversal",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_last4_reversal_h10_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_last4_reversal",
+      "hold_days": 10,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_last4_reversal_h10_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_last4_reversal",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_last4_continuation_h1_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_last4_continuation",
+      "hold_days": 1,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_last4_continuation_h1_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_last4_continuation",
+      "hold_days": 1,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_last4_continuation_h2_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_last4_continuation",
+      "hold_days": 2,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_last4_continuation_h2_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_last4_continuation",
+      "hold_days": 2,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_last4_continuation_h3_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_last4_continuation",
+      "hold_days": 3,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_last4_continuation_h3_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_last4_continuation",
+      "hold_days": 3,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_last4_continuation_h5_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_last4_continuation",
+      "hold_days": 5,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_last4_continuation_h5_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_last4_continuation",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_last4_continuation_h10_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_last4_continuation",
+      "hold_days": 10,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_last4_continuation_h10_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_last4_continuation",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_first4_reversal_h1_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_first4_reversal",
+      "hold_days": 1,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_first4_reversal_h1_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_first4_reversal",
+      "hold_days": 1,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_first4_reversal_h2_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_first4_reversal",
+      "hold_days": 2,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_first4_reversal_h2_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_first4_reversal",
+      "hold_days": 2,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_first4_reversal_h3_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_first4_reversal",
+      "hold_days": 3,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_first4_reversal_h3_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_first4_reversal",
+      "hold_days": 3,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_first4_reversal_h5_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_first4_reversal",
+      "hold_days": 5,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_first4_reversal_h5_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_first4_reversal",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_first4_reversal_h10_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_first4_reversal",
+      "hold_days": 10,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_first4_reversal_h10_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_first4_reversal",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_trend_reversal_h1_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_trend_reversal",
+      "hold_days": 1,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_trend_reversal_h1_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_trend_reversal",
+      "hold_days": 1,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_trend_reversal_h2_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_trend_reversal",
+      "hold_days": 2,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_trend_reversal_h2_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_trend_reversal",
+      "hold_days": 2,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_trend_reversal_h3_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_trend_reversal",
+      "hold_days": 3,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_trend_reversal_h3_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_trend_reversal",
+      "hold_days": 3,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_trend_reversal_h5_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_trend_reversal",
+      "hold_days": 5,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_trend_reversal_h5_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_trend_reversal",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_trend_reversal_h10_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_trend_reversal",
+      "hold_days": 10,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_trend_reversal_h10_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_trend_reversal",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_trend_continuation_h1_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_trend_continuation",
+      "hold_days": 1,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_trend_continuation_h1_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_trend_continuation",
+      "hold_days": 1,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_trend_continuation_h2_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_trend_continuation",
+      "hold_days": 2,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_trend_continuation_h2_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_trend_continuation",
+      "hold_days": 2,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_trend_continuation_h3_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_trend_continuation",
+      "hold_days": 3,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_trend_continuation_h3_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_trend_continuation",
+      "hold_days": 3,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_trend_continuation_h5_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_trend_continuation",
+      "hold_days": 5,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_trend_continuation_h5_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_trend_continuation",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_trend_continuation_h10_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_trend_continuation",
+      "hold_days": 10,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_trend_continuation_h10_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_trend_continuation",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_close_vs_full_reversal_h1_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_close_vs_full_reversal",
+      "hold_days": 1,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_close_vs_full_reversal_h1_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_close_vs_full_reversal",
+      "hold_days": 1,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_close_vs_full_reversal_h2_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_close_vs_full_reversal",
+      "hold_days": 2,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_close_vs_full_reversal_h2_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_close_vs_full_reversal",
+      "hold_days": 2,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_close_vs_full_reversal_h3_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_close_vs_full_reversal",
+      "hold_days": 3,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_close_vs_full_reversal_h3_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_close_vs_full_reversal",
+      "hold_days": 3,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_close_vs_full_reversal_h5_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_close_vs_full_reversal",
+      "hold_days": 5,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_close_vs_full_reversal_h5_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_close_vs_full_reversal",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "ofi_close_vs_full_reversal_h10_q0.10",
+      "family": "orderflow",
+      "signal": "ofi_close_vs_full_reversal",
+      "hold_days": 10,
+      "quantile": 0.1
+    },
+    {
+      "name": "ofi_close_vs_full_reversal_h10_q0.20",
+      "family": "orderflow",
+      "signal": "ofi_close_vs_full_reversal",
+      "hold_days": 10,
+      "quantile": 0.2
+    }
+  ],
+  "source_sha256": {
+    "build_orderflow_features.py": "ef3fc9b1df02023cff0ac9bb5609b130643018114b3cb2c1b2005087c4ddd74c",
+    "run_orderflow_research.py": "f59a310ae6cc9844af3b457773e110c9964e5d873b3acc7a62cee65293129e78",
+    "strategy_lab.py": "be0cd204af259b43e0b5a07d2fa2560e4fca55001f29f4ffb16083d85b30d725"
+  },
+  "amendment": "Date-boundary bug fixed before any candidate was evaluated; pre-registration hashes refreshed before results."
+}

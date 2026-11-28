@@ -1,0 +1,242 @@
+{
+  "created_utc": "2026-11-27T22:28:29.984878+00:00",
+  "data_start": "2021-01-01",
+  "test_start": "2021-04-01",
+  "development_end": "2022-12-31",
+  "validation_start": "2023-01-01",
+  "validation_end": "2024-12-31",
+  "holdout_start": "2025-01-01",
+  "holdout_end": "2026-10-31",
+  "selection_rule": "Require positive development and validation net Sharpe; choose highest validation net Sharpe. Holdout is never used for selection.",
+  "execution": "Signal at UTC close t; execute at UTC open t+1; open-to-open holding periods",
+  "base_fee_bps_per_one_way_notional": 15.0,
+  "base_short_borrow_apr": 0.05,
+  "universe": "Fixed Dec-2020 top-60 liquid non-mega-cap USDT pairs; dynamic trailing liquidity eligibility",
+  "candidate_count": 32,
+  "candidates": [
+    {
+      "name": "reversal_3d_h5",
+      "family": "reversal",
+      "signal": "reversal_3d",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "reversal_3d_h10",
+      "family": "reversal",
+      "signal": "reversal_3d",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "reversal_3d_h20",
+      "family": "reversal",
+      "signal": "reversal_3d",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "reversal_7d_h5",
+      "family": "reversal",
+      "signal": "reversal_7d",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "reversal_7d_h10",
+      "family": "reversal",
+      "signal": "reversal_7d",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "reversal_7d_h20",
+      "family": "reversal",
+      "signal": "reversal_7d",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "reversal_14d_h5",
+      "family": "reversal",
+      "signal": "reversal_14d",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "reversal_14d_h10",
+      "family": "reversal",
+      "signal": "reversal_14d",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "reversal_14d_h20",
+      "family": "reversal",
+      "signal": "reversal_14d",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "momentum_30d_h20",
+      "family": "momentum",
+      "signal": "momentum_30d",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "momentum_30d_h40",
+      "family": "momentum",
+      "signal": "momentum_30d",
+      "hold_days": 40,
+      "quantile": 0.2
+    },
+    {
+      "name": "momentum_30d_h60",
+      "family": "momentum",
+      "signal": "momentum_30d",
+      "hold_days": 60,
+      "quantile": 0.2
+    },
+    {
+      "name": "momentum_90d_h20",
+      "family": "momentum",
+      "signal": "momentum_90d",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "momentum_90d_h40",
+      "family": "momentum",
+      "signal": "momentum_90d",
+      "hold_days": 40,
+      "quantile": 0.2
+    },
+    {
+      "name": "momentum_90d_h60",
+      "family": "momentum",
+      "signal": "momentum_90d",
+      "hold_days": 60,
+      "quantile": 0.2
+    },
+    {
+      "name": "momentum_180d_h20",
+      "family": "momentum",
+      "signal": "momentum_180d",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "momentum_180d_h40",
+      "family": "momentum",
+      "signal": "momentum_180d",
+      "hold_days": 40,
+      "quantile": 0.2
+    },
+    {
+      "name": "momentum_180d_h60",
+      "family": "momentum",
+      "signal": "momentum_180d",
+      "hold_days": 60,
+      "quantile": 0.2
+    },
+    {
+      "name": "momentum_90d_skip7_h20",
+      "family": "momentum",
+      "signal": "momentum_90d_skip7",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "momentum_90d_skip7_h40",
+      "family": "momentum",
+      "signal": "momentum_90d_skip7",
+      "hold_days": 40,
+      "quantile": 0.2
+    },
+    {
+      "name": "momentum_90d_skip7_h60",
+      "family": "momentum",
+      "signal": "momentum_90d_skip7",
+      "hold_days": 60,
+      "quantile": 0.2
+    },
+    {
+      "name": "momentum_combo_h20",
+      "family": "momentum",
+      "signal": "momentum_combo",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "momentum_combo_h40",
+      "family": "momentum",
+      "signal": "momentum_combo",
+      "hold_days": 40,
+      "quantile": 0.2
+    },
+    {
+      "name": "momentum_combo_h60",
+      "family": "momentum",
+      "signal": "momentum_combo",
+      "hold_days": 60,
+      "quantile": 0.2
+    },
+    {
+      "name": "idiosyncratic_reversal_7d_h7",
+      "family": "cross_sectional",
+      "signal": "idiosyncratic_reversal_7d",
+      "hold_days": 7,
+      "quantile": 0.2
+    },
+    {
+      "name": "idiosyncratic_reversal_7d_h14",
+      "family": "cross_sectional",
+      "signal": "idiosyncratic_reversal_7d",
+      "hold_days": 14,
+      "quantile": 0.2
+    },
+    {
+      "name": "flow_reversal_7d_h7",
+      "family": "cross_sectional",
+      "signal": "flow_reversal_7d",
+      "hold_days": 7,
+      "quantile": 0.2
+    },
+    {
+      "name": "flow_reversal_7d_h14",
+      "family": "cross_sectional",
+      "signal": "flow_reversal_7d",
+      "hold_days": 14,
+      "quantile": 0.2
+    },
+    {
+      "name": "breakout_60d_h20",
+      "family": "volatility",
+      "signal": "breakout_60d",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "breakout_60d_h40",
+      "family": "volatility",
+      "signal": "breakout_60d",
+      "hold_days": 40,
+      "quantile": 0.2
+    },
+    {
+      "name": "low_volatility_20d_h20",
+      "family": "volatility",
+      "signal": "low_volatility_20d",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "low_volatility_20d_h40",
+      "family": "volatility",
+      "signal": "low_volatility_20d",
+      "hold_days": 40,
+      "quantile": 0.2
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "status": "PRE-REGISTERED - created before any bookDepth download",
+  "created_utc": "2026-11-28T10:55:32.410625+00:00",
+  "source": "Binance official public archive, USDT-M futures daily bookDepth (cumulative bid/ask depth at +/-1..5% from mid), free; raw files streamed and discarded after aggregation",
+  "universe": "first 20 symbols of frozen Dec-2020 mid-cap universe with USDT-M perps",
+  "sampling": "one day every 7 days, 2023-01-01..2026-10-31",
+  "signals": [
+    "depth_imb_1: (bid depth -1% - ask +1%)/(sum)",
+    "notional_imb_1",
+    "depth_imb_2",
+    "depth_imb_5"
+  ],
+  "holding_days": [
+    7,
+    14,
+    28
+  ],
+  "quantile": 0.2,
+  "candidate_count": 12,
+  "candidates": [
+    {
+      "name": "depth_imb_1_h7",
+      "family": "book_depth",
+      "signal": "depth_imb_1",
+      "hold_days": 7,
+      "quantile": 0.2
+    },
+    {
+      "name": "depth_imb_1_h14",
+      "family": "book_depth",
+      "signal": "depth_imb_1",
+      "hold_days": 14,
+      "quantile": 0.2
+    },
+    {
+      "name": "depth_imb_1_h28",
+      "family": "book_depth",
+      "signal": "depth_imb_1",
+      "hold_days": 28,
+      "quantile": 0.2
+    },
+    {
+      "name": "notional_imb_1_h7",
+      "family": "book_depth",
+      "signal": "notional_imb_1",
+      "hold_days": 7,
+      "quantile": 0.2
+    },
+    {
+      "name": "notional_imb_1_h14",
+      "family": "book_depth",
+      "signal": "notional_imb_1",
+      "hold_days": 14,
+      "quantile": 0.2
+    },
+    {
+      "name": "notional_imb_1_h28",
+      "family": "book_depth",
+      "signal": "notional_imb_1",
+      "hold_days": 28,
+      "quantile": 0.2
+    },
+    {
+      "name": "depth_imb_2_h7",
+      "family": "book_depth",
+      "signal": "depth_imb_2",
+      "hold_days": 7,
+      "quantile": 0.2
+    },
+    {
+      "name": "depth_imb_2_h14",
+      "family": "book_depth",
+      "signal": "depth_imb_2",
+      "hold_days": 14,
+      "quantile": 0.2
+    },
+    {
+      "name": "depth_imb_2_h28",
+      "family": "book_depth",
+      "signal": "depth_imb_2",
+      "hold_days": 28,
+      "quantile": 0.2
+    },
+    {
+      "name": "depth_imb_5_h7",
+      "family": "book_depth",
+      "signal": "depth_imb_5",
+      "hold_days": 7,
+      "quantile": 0.2
+    },
+    {
+      "name": "depth_imb_5_h14",
+      "family": "book_depth",
+      "signal": "depth_imb_5",
+      "hold_days": 14,
+      "quantile": 0.2
+    },
+    {
+      "name": "depth_imb_5_h28",
+      "family": "book_depth",
+      "signal": "depth_imb_5",
+      "hold_days": 28,
+      "quantile": 0.2
+    }
+  ],
+  "execution": "signal at sampled-day close/book snapshot, execute at next UTC daily open; funding included",
+  "fee_bps_one_way": 5.0,
+  "short_borrow_apr": 0.0,
+  "development": "2023-01-01..2023-12-31",
+  "validation": "2024-01-01..2024-12-31",
+  "holdout": "2025-01-01..2026-10-31 (not used for selection)",
+  "statistics": "7-day block bootstrap, Bonferroni across 12, HAC t, fees 0/5/10/20 bps",
+  "source_sha256": {
+    "download_bookdepth.py": "b20f9540198bd4e542405d7fa9aaffbd2330fb46cb95215ccb4e3239a18f0c7c",
+    "run_bookdepth_research.py": "b25e45327d2a799048dd0ecf692064352d679ceaf8827c7264b7c6d3ef24eae5"
+  },
+  "amendment": "Execution shifted to the UTC open after each book-snapshot close before any valid result; hash refreshed."
+}

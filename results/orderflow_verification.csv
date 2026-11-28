@@ -1,0 +1,15 @@
+check,passed
+design_pre_registered,True
+registered_60_candidates,True
+source_hashes_unchanged,True
+selection_reproduced,True
+one_selected_candidate,True
+nav_matches_daily_returns,True
+no_negative_fees,True
+long_short_book_present,True
+no_btc_eth_traded,True
+weights_dollar_neutral,True
+weights_unit_gross,True
+all_downloads_ok_or_missing,True
+data_under_10gb_cap,True
+project_under_10gb_cap,True

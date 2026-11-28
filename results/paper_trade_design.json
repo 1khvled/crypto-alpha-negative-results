@@ -1,0 +1,115 @@
+{
+  "status": "PRE-REGISTERED - created before any live snapshots",
+  "created_utc": "2026-11-27T22:58:54.412015+00:00",
+  "data_source": "Binance live L2 depth(50) + aggTrades(100) REST snapshots, 15s cadence",
+  "credentials": "read-only Binance API capability check only; NO order/wallet endpoint",
+  "universe": "frozen Dec-2020 mid-cap universe, restricted to currently trading USDT pairs",
+  "sampling": "depth limit 50, aggTrades limit 100, 15s interval, 8 workers",
+  "features": [
+    "queue_imbalance_5/10/20",
+    "spread_bps",
+    "microprice_bps",
+    "trade_flow_imbalance",
+    "trade_quote_usd"
+  ],
+  "signals": [
+    "flow_combo = queue_imbalance_10 + trade_flow_imbalance",
+    "flow_reversal = -flow_combo"
+  ],
+  "candidate_count": 12,
+  "candidates": [
+    {
+      "name": "flow_combo_r2_q0.10",
+      "signal": "flow_combo",
+      "rebalance_rounds": 2,
+      "quantile": 0.1
+    },
+    {
+      "name": "flow_combo_r2_q0.20",
+      "signal": "flow_combo",
+      "rebalance_rounds": 2,
+      "quantile": 0.2
+    },
+    {
+      "name": "flow_combo_r4_q0.10",
+      "signal": "flow_combo",
+      "rebalance_rounds": 4,
+      "quantile": 0.1
+    },
+    {
+      "name": "flow_combo_r4_q0.20",
+      "signal": "flow_combo",
+      "rebalance_rounds": 4,
+      "quantile": 0.2
+    },
+    {
+      "name": "flow_combo_r8_q0.10",
+      "signal": "flow_combo",
+      "rebalance_rounds": 8,
+      "quantile": 0.1
+    },
+    {
+      "name": "flow_combo_r8_q0.20",
+      "signal": "flow_combo",
+      "rebalance_rounds": 8,
+      "quantile": 0.2
+    },
+    {
+      "name": "flow_reversal_r2_q0.10",
+      "signal": "flow_reversal",
+      "rebalance_rounds": 2,
+      "quantile": 0.1
+    },
+    {
+      "name": "flow_reversal_r2_q0.20",
+      "signal": "flow_reversal",
+      "rebalance_rounds": 2,
+      "quantile": 0.2
+    },
+    {
+      "name": "flow_reversal_r4_q0.10",
+      "signal": "flow_reversal",
+      "rebalance_rounds": 4,
+      "quantile": 0.1
+    },
+    {
+      "name": "flow_reversal_r4_q0.20",
+      "signal": "flow_reversal",
+      "rebalance_rounds": 4,
+      "quantile": 0.2
+    },
+    {
+      "name": "flow_reversal_r8_q0.10",
+      "signal": "flow_reversal",
+      "rebalance_rounds": 8,
+      "quantile": 0.1
+    },
+    {
+      "name": "flow_reversal_r8_q0.20",
+      "signal": "flow_reversal",
+      "rebalance_rounds": 8,
+      "quantile": 0.2
+    }
+  ],
+  "rebalance_rounds": [
+    2,
+    4,
+    8
+  ],
+  "quantiles": [
+    0.1,
+    0.2
+  ],
+  "execution": "signal at round r, execute at round r+1 mid; no same-snapshot trades",
+  "fee_bps_one_way": 5.0,
+  "short_borrow_apr": 0.05,
+  "walk_forward": "within each UTC day: first 50% rounds train, next 25% validation, final 25% untouched test; select on validation only",
+  "multiple_testing": "Bonferroni across 12 candidates",
+  "minimum_rounds_for_claim": 400,
+  "no_performance_claim_until": "400 snapshots collected and walk-forward test completed",
+  "source_sha256": {
+    "live_collector.py": "590e5b38b580bb627e5c986cd738300773f7a4a1479223a3e95bb3418252d27d",
+    "paper_trade_engine.py": "3ab844ca325afd02fe26eebd52cfec255d47b3dcb5bf26804fd918b57f4868ab"
+  },
+  "amendment": "Session-prefixed feature filenames added before restarting; mixed files discarded; hash refreshed."
+}

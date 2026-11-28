@@ -1,0 +1,14 @@
+check,passed
+design_pre_registered,True
+source_hashes_unchanged,True
+credentials_verified,True
+no_order_endpoints_called,True
+no_order_endpoint_in_source,True
+snapshots_collected,True
+multiple_symbols_sampled,True
+raw_audit_samples_present,True
+feature_columns_present,True
+no_performance_claim_before_minimum,True
+live_data_under_10gb,True
+project_under_10gb,True
+data_dir_under_10gb,True

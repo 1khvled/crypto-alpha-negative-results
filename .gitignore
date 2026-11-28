@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/*.parquet
+data/live/
+data/bybit/
+data/metrics/
+data/bookdepth/
+results/*.png

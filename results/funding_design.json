@@ -1,0 +1,128 @@
+{
+  "data": "C:\\Users\\Abdelli\\Documents\\crypto-alpha-research\\data\\futures_daily_panel.parquet",
+  "start": "2021-04-01",
+  "dev_end": "2022-12-31",
+  "validation": [
+    "2023-01-01",
+    "2024-12-31"
+  ],
+  "holdout": [
+    "2025-01-01",
+    "2026-10-31"
+  ],
+  "candidates": [
+    {
+      "name": "funding_carry_7d_h5",
+      "family": "funding",
+      "signal": "funding_carry_7d",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "funding_carry_7d_h10",
+      "family": "funding",
+      "signal": "funding_carry_7d",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "funding_carry_7d_h20",
+      "family": "funding",
+      "signal": "funding_carry_7d",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "funding_carry_7d_h40",
+      "family": "funding",
+      "signal": "funding_carry_7d",
+      "hold_days": 40,
+      "quantile": 0.2
+    },
+    {
+      "name": "funding_carry_30d_h5",
+      "family": "funding",
+      "signal": "funding_carry_30d",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "funding_carry_30d_h10",
+      "family": "funding",
+      "signal": "funding_carry_30d",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "funding_carry_30d_h20",
+      "family": "funding",
+      "signal": "funding_carry_30d",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "funding_carry_30d_h40",
+      "family": "funding",
+      "signal": "funding_carry_30d",
+      "hold_days": 40,
+      "quantile": 0.2
+    },
+    {
+      "name": "funding_reversal_7d_h5",
+      "family": "funding",
+      "signal": "funding_reversal_7d",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "funding_reversal_7d_h10",
+      "family": "funding",
+      "signal": "funding_reversal_7d",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "funding_reversal_7d_h20",
+      "family": "funding",
+      "signal": "funding_reversal_7d",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "funding_reversal_7d_h40",
+      "family": "funding",
+      "signal": "funding_reversal_7d",
+      "hold_days": 40,
+      "quantile": 0.2
+    },
+    {
+      "name": "funding_momentum_30d_h5",
+      "family": "funding",
+      "signal": "funding_momentum_30d",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "funding_momentum_30d_h10",
+      "family": "funding",
+      "signal": "funding_momentum_30d",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "funding_momentum_30d_h20",
+      "family": "funding",
+      "signal": "funding_momentum_30d",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "funding_momentum_30d_h40",
+      "family": "funding",
+      "signal": "funding_momentum_30d",
+      "hold_days": 40,
+      "quantile": 0.2
+    }
+  ],
+  "base_fee_bps": 5
+}

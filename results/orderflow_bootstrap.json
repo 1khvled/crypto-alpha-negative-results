@@ -1,0 +1,13 @@
+{
+  "n": 669,
+  "reps": 3000,
+  "block_days": 7,
+  "observed_sharpe": -0.6227975391554148,
+  "sharpe_ci_2_5": -1.7439061752529277,
+  "sharpe_ci_50": -0.6383933805206187,
+  "sharpe_ci_97_5": 0.5617256811065043,
+  "p_sharpe_positive": 0.8487170943018993,
+  "bonferroni_trials": 60,
+  "bonferroni_p": 1.0,
+  "hac_tstat_7d": -1.0638880353769395
+}

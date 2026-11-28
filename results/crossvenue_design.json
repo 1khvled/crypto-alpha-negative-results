@@ -1,0 +1,122 @@
+{
+  "status": "PRE-REGISTERED - created before any Bybit data download or evaluation",
+  "created_utc": "2026-11-28T10:46:14.138146+00:00",
+  "information_set": "Cross-venue Binance USDT-M perp vs Bybit USDT-M perp daily closes/opens and funding rates; both free public APIs",
+  "universe": "same frozen Dec-2020 top-60 mid-cap universe, intersected with currently available Bybit linear perpetuals",
+  "data_window": "2024-02-05..2026-10-31 (Bybit contract listing start)",
+  "candidate_family": "delta-neutral cross-venue perp relative value: long one venue, short the other in equal notional",
+  "signals": [
+    "funding_diff_7d: Bybit 7d funding minus Binance 7d funding",
+    "funding_diff_30d",
+    "venue_basis: Bybit perp close / Binance perp close - 1"
+  ],
+  "holding_days": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "quantile": 0.3,
+  "candidate_count": 12,
+  "candidates": [
+    {
+      "name": "funding_diff_7d_h5",
+      "family": "cross_venue",
+      "signal": "funding_diff_7d",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "funding_diff_7d_h10",
+      "family": "cross_venue",
+      "signal": "funding_diff_7d",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "funding_diff_7d_h20",
+      "family": "cross_venue",
+      "signal": "funding_diff_7d",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "funding_diff_7d_h40",
+      "family": "cross_venue",
+      "signal": "funding_diff_7d",
+      "hold_days": 40,
+      "quantile": 0.2
+    },
+    {
+      "name": "funding_diff_30d_h5",
+      "family": "cross_venue",
+      "signal": "funding_diff_30d",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "funding_diff_30d_h10",
+      "family": "cross_venue",
+      "signal": "funding_diff_30d",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "funding_diff_30d_h20",
+      "family": "cross_venue",
+      "signal": "funding_diff_30d",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "funding_diff_30d_h40",
+      "family": "cross_venue",
+      "signal": "funding_diff_30d",
+      "hold_days": 40,
+      "quantile": 0.2
+    },
+    {
+      "name": "venue_basis_h5",
+      "family": "cross_venue",
+      "signal": "venue_basis",
+      "hold_days": 5,
+      "quantile": 0.2
+    },
+    {
+      "name": "venue_basis_h10",
+      "family": "cross_venue",
+      "signal": "venue_basis",
+      "hold_days": 10,
+      "quantile": 0.2
+    },
+    {
+      "name": "venue_basis_h20",
+      "family": "cross_venue",
+      "signal": "venue_basis",
+      "hold_days": 20,
+      "quantile": 0.2
+    },
+    {
+      "name": "venue_basis_h40",
+      "family": "cross_venue",
+      "signal": "venue_basis",
+      "hold_days": 40,
+      "quantile": 0.2
+    }
+  ],
+  "execution": "signal at UTC close t, execute at open t+1, open-to-open pair returns including both venues funding cashflows",
+  "fee_bps_per_pair_one_way": 10.0,
+  "short_borrow_apr": 0.0,
+  "development": "2024-03-01..2024-12-31",
+  "validation": "2025-01-01..2025-06-30",
+  "holdout": "2025-07-01..2026-10-31 (not used for selection)",
+  "selection_rule": "Require positive development and validation net Sharpe; choose highest validation Sharpe",
+  "statistics": "7-day stationary block bootstrap, Bonferroni across 12 candidates, HAC t-stat, fee sensitivity 0/5/10/20/30 bps per pair",
+  "source_sha256": {
+    "download_bybit.py": "15599d555fa9fb0de32e72a222a027c881919ebebeeaf69b0d4503184e0399cc",
+    "run_crossvenue_research.py": "a9a3e53396ab2a5e641388507530763d3d687df977db8a7bef15d025d8b13d51"
+  },
+  "amendment": "With 15 matched symbols and 40-day rebalances, 20%/min-2 produced flat books; switched to 30% quantile and min-1 per side before any valid performance result. Hashes refreshed.",
+  "universe_size_note": "15 matched Bybit perps; require at least 2 eligible names per side, otherwise stay flat",
+  "minimum_positions_per_side": 1
+}

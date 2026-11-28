@@ -1,0 +1,29 @@
+{
+  "holdout": {
+    "n": 669,
+    "reps": 3000,
+    "block_days": 7,
+    "observed_sharpe": 0.25193775998922074,
+    "sharpe_ci_2_5": -0.9690135097313959,
+    "sharpe_ci_50": 0.22829511956906567,
+    "sharpe_ci_97_5": 1.5039361292785192,
+    "p_sharpe_positive": 0.35688103965344886,
+    "bonferroni_trials": 32,
+    "bonferroni_p": 1.0,
+    "hac_tstat_7d": 0.4006239991678048
+  },
+  "validation": {
+    "n": 731,
+    "reps": 3000,
+    "block_days": 7,
+    "observed_sharpe": 1.2213789780860185,
+    "sharpe_ci_2_5": -0.13682319572301055,
+    "sharpe_ci_50": 1.1855670924746362,
+    "sharpe_ci_97_5": 2.5957994243180837,
+    "p_sharpe_positive": 0.03898700433188937,
+    "bonferroni_trials": 32,
+    "bonferroni_p": 1.0,
+    "hac_tstat_7d": 1.7596711120314708
+  },
+  "note": "Stationary circular block bootstrap preserves short serial dependence. Bonferroni uses all 32 prespecified candidates."
+}
